@@ -1,4 +1,3 @@
-![TestResult](https://github.com/SoumyaAchar/Integration/blob/master/SD.png?raw=true)
 #Storm Detector Milestone 2
 
 ##Storm Cluster URL:
@@ -27,4 +26,4 @@ For milestone 3, Storm Detector is running inside Docker container and can be ac
 ##Capacity Test
 * We used Apache JMeter to run the capacity Tests. We tried to overwhelm the system by running multiple threads in burst mode. The test results with thread count, error percentage and throughput can be found below:
 
-![TestResult](https://drive.google.com/file/d/0B5Y-ngJXhWZvVVBwUy1NSXhVNTQ/view?usp=sharing)
+![TestResult](https://github.com/SoumyaAchar/Integration/blob/master/SD.png?raw=true)
