@@ -3,9 +3,7 @@
 
 ##Storm Cluster URL:
 
-Production Server: http://ec2-35-161-48-143.us-west-2.compute.amazonaws.com:9999/SG_MICROSERVICE_STORMDETECTOR/gateway/StormDetection/get
-
-Test Server: http://ec2-35-160-137-157.us-west-2.compute.amazonaws.com:9999/SG_MICROSERVICE_STORMDETECTOR/gateway/StormDetection/get
+Production Server: http://ec2-35-161-48-143.us-west-2.compute.amazonaws.com:11000/SG_MICROSERVICE_SERVICEGATEWAY/gateway/servicegateway/stormdetector
 
 Upon hitting the Storm Detector's end point, XML message will displayed as output. Storm Detector invokes the Storm Detector.(https://github.com/SCG-TeamNpComplete/Storm-Detector)
 
@@ -13,7 +11,7 @@ Upon hitting the Storm Detector's end point, XML message will displayed as outpu
 
 **Storm Detector Dockerhub Link:** https://hub.docker.com/r/kedargn/stormdetector/
 
-For milestone 2, Storm Detector is running inside Docker container. 
+For milestone 3, Storm Detector is running inside Docker container and can be accessed through Service Gateway. 
 * Dockerfile contains the instructions for docker image.
 * Travis CI build the docker image according the Dockerfile and pushes it to Dockerhub.
 * Travis CI invokes Amazon Code Deploy. Amazon Code Deploy in turn invokes scripts/install.sh & scripts/before_install.sh script. 
@@ -21,14 +19,11 @@ For milestone 2, Storm Detector is running inside Docker container.
 * scripts/install.sh script pulls the docker image from Dockerhub and runs it inside docker container in Amazon EC2 instance.
 
 ##Load Balancing
-* Write about scheduling in RR
+* The distributed zookeeper application helps load balance the microservices. The microservices registers themselves to the Zookeeper Server during startup. For every request to microservices, the Service Gateway then contacts the zookeeper server and fetches all registered instances of the requested microservice. It then picks an available instance in a round robin fashion.
 
 ##Fault Tolerance
-* Write about zookeeper
+* Zookeeper facilitates fault tolerance. We have deploy ZooKeeper in a cluster/ensemble of two ec2 instances. So even if one ec2 instance crash, the other will take care of the incoming requests. 
 
-##Multilevel Testing
-###Unit Test
-* All the microservices include unit tests and is deployed in the test instance of EC2. The code can be found under branch milestone-2-test for each service. 
-
-###Capacity Test
-* We used Apache JMeter to run the capacity Tests. We tried to overwhelm the system by running multiple threads in burst mode. We tweaked the test environment and added delay/computation as the number of instructions was low in our microservice code. The test results with thread count, error percentage and throughput can be found under Github Issue section- Milestone2: Capacity Testing Results. 
+##Capacity Test
+* We used Apache JMeter to run the capacity Tests. We tried to overwhelm the system by running multiple threads in burst mode. The test results with thread count, error percentage and throughput can be found below:
+![](https://drive.google.com/open?id=0B5Y-ngJXhWZvVVBwUy1NSXhVNTQ)
