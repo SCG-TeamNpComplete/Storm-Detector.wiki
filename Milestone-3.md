@@ -26,4 +26,5 @@ For milestone 3, Storm Detector is running inside Docker container and can be ac
 
 ##Capacity Test
 * We used Apache JMeter to run the capacity Tests. We tried to overwhelm the system by running multiple threads in burst mode. The test results with thread count, error percentage and throughput can be found below:
-![](https://drive.google.com/open?id=0B5Y-ngJXhWZvVVBwUy1NSXhVNTQ)
+
+![TestResult](https://drive.google.com/file/d/0B5Y-ngJXhWZvVVBwUy1NSXhVNTQ/view?usp=sharing)
