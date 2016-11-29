@@ -1,6 +1,6 @@
 #Storm Detector Milestone 3
 
-##Storm Cluster URL:
+##Storm Detector URL:
 
 Production Server: http://ec2-35-161-48-143.us-west-2.compute.amazonaws.com:11000/SG_MICROSERVICE_SERVICEGATEWAY/gateway/servicegateway/stormdetector
 
